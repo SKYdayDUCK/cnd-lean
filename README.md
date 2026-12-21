@@ -54,6 +54,24 @@ for sublinear regret with this bank. The asymptotic implication is checked
 in `Part2.ExponentialSublinearLimit`. The library also checks a linear
 regret example for a fixed positive rate in the expert update.
 
+## Dynamic pseudo-regret and tracking lower bounds
+
+The bounded and conditionally sub-Gaussian theorems use weighted candidate costs on each realized history. All paths are controlled simultaneously. The CND bounds use a single full-horizon information budget. The lower bound fixes the cost sequence independently of the learner's random seed.
+
+| Result | Lean declaration |
+| --- | --- |
+| CND interval and path bounds | `Part2.CNDHorizon.PseudoBounded.joint`, `Part2.CNDHorizon.PseudoBounded.dynamic` |
+| Explicit bound for every switch budget | `Part2.CNDHorizon.PseudoBounded.budget_upper` |
+| Sub-Gaussian extension | `Part2.CNDHorizon.PseudoSG.dynamic` |
+| ECND with actual pairwise shortfall | `Part2.PseudoExp.bounded_K1a`, `Part2.PseudoExp.bounded_K1a_zero` |
+| ECND under the stated schedule | `Part2.PseudoExp.bounded_K2`, `Part2.PseudoExpSG.dynamic` |
+| Probability and expectation lower bounds, K ≥ 2 | `Part2.TrackingLower.is_maximum`, `Part2.TrackingLower.maximum_lower_bound` |
+| Pure exponential update on alternating blocks | `Part2.ExponentialBlocks.pseudo_M1`, `Part2.ExponentialBlocks.realized_M1` |
+| Separate second-order exponential rule | `Part2.CNDHorizon.CorrectedPseudo.paper_depth_joint` |
+| Uniform rounding, two broadcast codes, per-request aggregation | `Part2.PaperBridge.unbiased`, `decode`, `per_request` |
+
+The probability and expectation witnesses may be different. The lower bound identifies the dependence on time and switch budget with other parameters fixed. The experiment code uses the original exponential rule. The modified recursive rule and its feedback laws are in the Corrected modules.
+
 ## License
 
 The formalization is released under the [MIT License](LICENSE). Its [mathlib dependency](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/LICENSE) is licensed under Apache 2.0.
@@ -61,3 +79,5 @@ The formalization is released under the [MIT License](LICENSE). Its [mathlib dep
 ## 中文说明
 
 本仓库包含 CND 和 ECND 的 Lean 4 证明，覆盖有界潜在对抗性漂移、条件次高斯扩展，以及指数专家更新的遗憾界。运行上面的命令即可构建并查看主要定理依赖的公理。
+
+本次扩展包括 CND 与 ECND 的动态伪遗憾、公共负载跟踪下界、纯指数更新的交替块反例，以及二阶修正更新的独立递归证明。各入口和适用条件见上表与相应定理类型。
