@@ -24,3 +24,5 @@ import Part2.PseudoExpSG
 import Part2.PaperBridge
 import Part2.PseudoRate
 import Part2.PseudoL3
+import Part2.QCoordination
+import Part2.QRegret

@@ -72,6 +72,14 @@ The bounded and conditionally sub-Gaussian theorems use weighted candidate costs
 
 The probability and expectation witnesses may be different. The lower bound identifies the dependence on time and switch budget with other parameters fixed. The experiment code uses the original exponential rule. The modified recursive rule and its feedback laws are in the Corrected modules.
 
+## Appendix Q — Action correction in the expert update
+
+[QCoordination.lean](Lean/Part2/QCoordination.lean) studies how the correction affects the next round's choices at a fixed history. It includes the finite optimal strength result and the response identity.
+
+[QRegret.lean](Lean/Part2/QRegret.lean) gives the dynamic pseudo-regret and realized dynamic regret bounds in `Part2.QRegret.Q4_physical` and `Part2.QRegret.Q5_physical`. These theorems take the transport inequality, interval bound for the experts, and action tail bound as hypotheses. The one-step result `conditional_law` treats a fixed law. The concentration result `Q2` assumes the corresponding conditional moment bound for the process.
+
+The [supplement notes](README-Q.txt) map the paper to the Lean files. Compare the output of `lake env lean Audit.lean` with the [recorded axiom report](verification/axioms.txt) for 138 declarations, including 75 from Appendix Q.
+
 ## License
 
 The formalization is released under the [MIT License](LICENSE). Its [mathlib dependency](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/LICENSE) is licensed under Apache 2.0.
@@ -81,3 +89,5 @@ The formalization is released under the [MIT License](LICENSE). Its [mathlib dep
 本仓库包含 CND 和 ECND 的 Lean 4 证明，覆盖有界潜在对抗性漂移、条件次高斯扩展，以及指数专家更新的遗憾界。运行上面的命令即可构建并查看主要定理依赖的公理。
 
 本次扩展包括 CND 与 ECND 的动态伪遗憾、公共负载跟踪下界、纯指数更新的交替块反例，以及二阶修正更新的独立递归证明。各入口和适用条件见上表与相应定理类型。
+
+附录 Q 研究在专家更新中引入动作校正后，用户下一轮的选择如何变化，并在相应假设下给出动态伪遗憾界和动态遗憾界。两个定理的入口分别为 `Part2.QRegret.Q4_physical` 和 `Part2.QRegret.Q5_physical`。可用上面的审计命令核对[公理依赖记录](verification/axioms.txt)。
