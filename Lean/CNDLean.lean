@@ -26,3 +26,5 @@ import Part2.PseudoRate
 import Part2.PseudoL3
 import Part2.QCoordination
 import Part2.QRegret
+import Part2.JointAudit
+import Part2.JointBridge

@@ -26,7 +26,27 @@ Use `import CNDLean` to bring the proofs into scope. `Audit.lean` checks that `C
 
 The source also includes probability transport, the conditionally negative definite radius, and the finite-horizon boundary cases. The theorem statements specify the feedback laws, confidence conditions, and rate assumptions.
 
-## Explicit dynamic regret rates for ECND
+## ECND with forecasts and an adjustment at expert entry
+
+The current ECND rule uses earlier public load broadcasts in the convex selection problem. Probability transport assigns a surrogate cost to each expert. A separate term changes the weight of continuing experts relative to those entering in the next interval. With equal learning rates the common factor cancels until the active set changes.
+
+The following declarations are in `Part2.JointECND`. Import `CNDLean` to use them.
+
+| Result | Declarations | Source |
+| --- | --- | --- |
+| Transport cost and support span under an exact convex minimizer | `exact_geometry`, `price_bounds` | [Geometry](Lean/Part2/JointGeometry.lean), [bounds](Lean/Part2/JointBridge.lean) |
+| Expert update, interval inequality, and covers | `Bank.segmentA3`, `Bank.bound` | [Interval analysis](Lean/Part2/JointProof.lean) |
+| Bounded feedback and conditionally sub-Gaussian noise | `Theorem2_A4`, `E3`, `A4_SG`, `E3_SG` | [Probability bounds](Lean/Part2/JointProb.lean) |
+| Explicit dynamic regret and dynamic pseudo-regret bounds | `A5`, `E4`, `SG.A5`, `SG.E4` | [Unit scales](Lean/Part2/JointUnit.lean), [sub-Gaussian case](Lean/Part2/JointSG.lean) |
+| Common learning rate and entry of new experts | `A6`, `mass_before_entry`, `block_expert`, `block_total` | [Active weights](Lean/Part2/JointEntry.lean) |
+| Constant-load example under the stated weight recurrence | `Counter.G1`, `Counter.pseudo_lower`, `Counter.realized_lower` | [Counterexample](Lean/Part2/JointCounter.lean) |
+| Action correction in the expert update | `Q4_joint`, `Q5_joint`, `corrected_stop` | [Path bounds](Lean/Part2/JointProb.lean), [stopping rule](Lean/Part2/JointAudit.lean) |
+
+The probability bounds take the sampling model, measurability, and the stated weight and coverage conditions as inputs. A4 and E3 retain the error in excess of the chosen radii. The explicit rates require additional assumptions on priors, learning rates, and interval covers. The entry bound uses the active-weight inequality. The counterexample starts from an aggregate recurrence and assumes the corresponding sampling probabilities for its realized-regret conclusion.
+
+The current proofs leave open the construction of a single execution satisfying all interfaces, the full interval enumeration behind the counterexample, the rounding and counting arguments for a concrete block schedule, and verification of the floating-point implementation. The sections below also document results for the earlier ECND update.
+
+## Explicit dynamic regret rates for the original ECND update
 
 The bounded and conditionally sub-Gaussian cases are covered by
 `Part2.ExponentialSublinear.bounded_dynamic_regret` and
@@ -91,3 +111,11 @@ The formalization is released under the [MIT License](LICENSE). Its [mathlib dep
 本次扩展包括 CND 与 ECND 的动态伪遗憾、公共负载跟踪下界、纯指数更新的交替块反例，以及二阶修正更新的独立递归证明。各入口和适用条件见上表与相应定理类型。
 
 附录 Q 研究在专家更新中引入动作校正后，用户下一轮的选择如何变化，并在相应假设下给出动态伪遗憾界和动态遗憾界。两个定理的入口分别为 `Part2.QRegret.Q4_physical` 和 `Part2.QRegret.Q5_physical`。可用上面的审计命令核对[公理依赖记录](verification/axioms.txt)。
+
+### 使用历史广播和新旧区间专家权重调整的 ECND
+
+新增证明位于 `Part2.JointECND` 命名空间。终端利用历轮公共负载广播校正选择概率，通过概率传输计算专家代价，再根据校正前后的平均代理代价差调整新旧专家的相对权重。各层学习率相同时，当前活跃专家的权重占比保持不变，新专家加入时的权重占比会随之改变。
+
+有界模型下的区间界和动态伪遗憾界分别见 `Theorem2_A4` 和 `E3`。满足额外的先验、学习率和区间覆盖条件时，显式界见 `A5`、`E4` 及条件次高斯扩展 `SG.A5`、`SG.E4`。式（A6）描述了新专家加入时的权重占比对区间界的影响。附录 Q 的动作校正结论见 `Q4_joint` 和 `Q5_joint`。
+
+上述证明以各定理列明的采样律、更新关系和覆盖条件为前提。尚需补齐完整在线轨迹与这些前提的对应、反例从所有区间到聚合递推的推导、具体分块方案的取整与计数，以及浮点实现的验证。
